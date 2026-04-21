@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head><title>Air Ticket Reservation</title></head>
+<body>
+<h1>Welcome to Jet Blue Reservation System</h1>
+<a href="/login">Login</a> | 
+<a href="/register_customer">Register as Customer</a> | 
+<a href="/register_staff">Register as Staff</a>
+
+<h2>Search for Flights</h2>
+<form method="GET">
+    From (city or airport code): <input type="text" name="departure"><br><br>
+    To (city or airport code): <input type="text" name="arrival"><br><br>
+    Date (optional): <input type="text" name="date" placeholder="YYYY-MM-DD"><br><br>
+    <input type="submit" value="Search">
+</form>
+
+{% if flights %}
+<h3>Results:</h3>
+<table border="1">
+    <tr>
+        <th>Flight</th>
+        <th>Airline</th>
+        <th>From</th>
+        <th>To</th>
+        <th>Departure</th>
+        <th>Arrival</th>
+        <th>Price</th>
+        <th>Status</th>
+    </tr>
+    {% for f in flights %}
+    <tr>
+        <td>{{ f[0] }}</td>
+        <td>{{ f[1] }}</td>
+        <td>{{ f[6] }}</td>
+        <td>{{ f[7] }}</td>
+        <td>{{ f[2] }}</td>
+        <td>{{ f[3] }}</td>
+        <td>${{ f[4] }}</td>
+        <td>{{ f[5] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% elif request.args.get('departure') %}
+<p>No flights found.</p>
+{% endif %}
+
+</body>
+</html>

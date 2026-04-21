@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Register - Airline Staff</title></head>
+<body>
+<h1>Airline Staff Registration</h1>
+{% if error %}
+<p style="color:red">{{ error }}</p>
+{% endif %}
+<form method="POST">
+    Username: <input type="text" name="username"><br><br>
+    Password: <input type="password" name="password"><br><br>
+    Airline Name: <input type="text" name="airline"><br><br>
+    First Name: <input type="text" name="first_name"><br><br>
+    Last Name: <input type="text" name="last_name"><br><br>
+    Date of Birth: <input type="date" name="dob"><br><br>
+    Email: <input type="text" name="email"><br><br>
+    <input type="submit" value="Register">
+</form>
+<a href="/login">Already have an account? Login</a>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head><title>Register - Customer</title></head>
+<body>
+<h1>Customer Registration</h1>
+{% if error %}
+<p style="color:red">{{ error }}</p>
+{% endif %}
+<form method="POST">
+    Email: <input type="text" name="email"><br><br>
+    Password: <input type="password" name="password"><br><br>
+    Name: <input type="text" name="name"><br><br>
+    Building Number: <input type="text" name="building"><br><br>
+    Street: <input type="text" name="street"><br><br>
+    City: <input type="text" name="city"><br><br>
+    State: <input type="text" name="state"><br><br>
+    Phone: <input type="text" name="phone"><br><br>
+    Passport Number: <input type="text" name="passport_num"><br><br>
+    Passport Expiry: <input type="date" name="passport_expiry"><br><br>
+    Passport Country: <input type="text" name="passport_country"><br><br>
+    Date of Birth: <input type="date" name="dob"><br><br>
+    <input type="submit" value="Register">
+</form>
+<a href="/login">Already have an account? Login</a>
+</body>
+</html>
